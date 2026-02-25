@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Solicitar Recibo de Carga — Wenea",
+    "description": "Solicita el recibo simplificado de tu sesión de carga eléctrica Wenea. Introduce la fecha, importe y los últimos 4 dígitos de tu tarjeta."
+  },
+  "header": {
+    "logoAlt": "Wenea — Red de carga eléctrica"
+  },
+  "footer": {
+    "copyright": "© {year} Wenea. Todos los derechos reservados."
+  },
+  "languageSelector": {
+    "label": "Idioma",
+    "es": "ES",
+    "en": "EN"
+  },
+  "receiptPage": {
+    "h1": "Solicitar recibo de carga",
+    "intro": "Completa los siguientes datos para solicitar el recibo de tu carga"
+  },
+  "form": {
+    "sectionTitle": "Datos de la búsqueda",
+    "dateLabel": "Fecha de la carga",
+    "amountLabel": "Importe",
+    "amountPlaceholder": "0.00",
+    "cardLabel": "Últimos 4 dígitos de la tarjeta",
+    "cardPlaceholder": "0000",
+    "submit": "Solicitar recibo",
+    "submitting": "Enviando...",
+    "cardHint": "Si pagaste con Apple Pay, Google Pay u otro método móvil, usa los dígitos de la tarjeta virtual.",
+    "errors": {
+      "dateRequired": "Fecha obligatoria",
+      "amountRequired": "Importe obligatorio",
+      "cardRequired": "Obligatorio, exactamente 4 dígitos"
+    },
+    "error": {
+      "notFound": "No se ha encontrado ningún ticket con los datos indicados. Contacta con atención al cliente.",
+      "gone": "Enlace caducado. Vuelve a solicitar el ticket.",
+      "rateLimit": "Demasiados intentos. Espera antes de volver a intentarlo.",
+      "rateLimitCountdown": "Puedes reintentar en {seconds}s",
+      "generic": "Ha ocurrido un error. Inténtalo más tarde."
+    }
+  }
+}

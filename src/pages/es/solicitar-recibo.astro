@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReceiptForm from '../../components/vue/ReceiptForm.vue';
+import { t } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+const locale: Locale = 'es';
+const title = t(locale, 'meta.title');
+const description = t(locale, 'meta.description');
+const routeKey = 'receipt';
+---
+
+<BaseLayout locale={locale} title={title} description={description} routeKey={routeKey} canonicalPath="/es/solicitar-recibo">
+  <h1 class="title">{t(locale, 'receiptPage.h1')}</h1>
+  <p class="subtitle">{t(locale, 'receiptPage.intro')}</p>
+
+  <ReceiptForm locale={locale} client:load />
+</BaseLayout>
+
+<style>
+  .title {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a2233;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    margin: 0 0 24px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+</style>

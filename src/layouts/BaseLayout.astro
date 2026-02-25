@@ -1,0 +1,66 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEOHead from '../components/SEOHead.astro';
+import '../styles/global.css';
+import type { Locale } from '../i18n';
+import { t, getHreflangEntries } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  routeKey: string;
+  canonicalPath: string;
+}
+
+const { locale, title, description, routeKey, canonicalPath } = Astro.props;
+const baseUrl = Astro.site?.href ?? Astro.url.origin;
+const canonicalUrl = new URL(canonicalPath, baseUrl).href;
+const hreflangEntries = getHreflangEntries(routeKey, baseUrl);
+---
+
+<!DOCTYPE html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- hreflang -->
+    {hreflangEntries.map(({ locale: lang, href }) => (
+      <link rel="alternate" hreflang={lang} href={href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={hreflangEntries.find(e => e.locale === 'es')?.href} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- JSON-LD -->
+    <SEOHead locale={locale} title={title} description={description} canonicalUrl={canonicalUrl} />
+  </head>
+  <body>
+    <div class="shell">
+      <Header locale={locale} routeKey={routeKey} />
+      <slot />
+      <Footer locale={locale} />
+    </div>
+  </body>
+</html>
+
+<style>
+  .shell {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 16px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+</style>

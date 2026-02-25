@@ -1,0 +1,28 @@
+{
+  "name": "tpv-ticket-astro-vue",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "cross-env HOST=0.0.0.0 PORT=8080 node ./dist/server/entry.mjs",
+    "astro": "astro",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.4",
+    "@astrojs/vue": "^5.0.6",
+    "astro": "^5.17.1",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@vue/test-utils": "^2.4.6",
+    "cross-env": "^10.1.0",
+    "vitest": "^4.0.18"
+  }
+}

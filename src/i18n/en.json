@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Request Charging Receipt — Wenea",
+    "description": "Request the simplified receipt for your Wenea electric charging session. Enter the date, amount, and your card's last 4 digits."
+  },
+  "header": {
+    "logoAlt": "Wenea — Electric charging network"
+  },
+  "footer": {
+    "copyright": "© {year} Wenea. All rights reserved."
+  },
+  "languageSelector": {
+    "label": "Language",
+    "es": "ES",
+    "en": "EN"
+  },
+  "receiptPage": {
+    "h1": "Request charging receipt",
+    "intro": "Fill in the following details to request your charging receipt"
+  },
+  "form": {
+    "sectionTitle": "Search details",
+    "dateLabel": "Charge date",
+    "amountLabel": "Amount",
+    "amountPlaceholder": "0.00",
+    "cardLabel": "Card last 4 digits",
+    "cardPlaceholder": "0000",
+    "submit": "Request receipt",
+    "submitting": "Sending...",
+    "cardHint": "If you paid with Apple Pay, Google Pay, or another mobile method, use the virtual card digits.",
+    "errors": {
+      "dateRequired": "Date is required",
+      "amountRequired": "Amount is required",
+      "cardRequired": "Required, exactly 4 digits"
+    },
+    "error": {
+      "notFound": "No receipt found with the provided details. Please contact customer support.",
+      "gone": "Link expired. Please request the receipt again.",
+      "rateLimit": "Too many attempts. Please wait before trying again.",
+      "rateLimitCountdown": "You can retry in {seconds}s",
+      "generic": "An error occurred. Please try again later."
+    }
+  }
+}
